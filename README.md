@@ -8,11 +8,6 @@ Projeto desenvolvido na **Especialização Técnica em Internet das Coisas do SE
 
 ## Como funciona
 
-```
-Página web  ──POST /chaves──▶  Servidor Node.js  ◀──GET /chaves──  Raspberry Pi (Python)  ──GPIO──▶  CLP / máquina
-(HTML/CSS/JS) ◀─GET /producao──  (Express, Render) ◀─POST /producao──  lê o sensor e conta peças
-```
-
 1. Na **página web**, o operador clica em *Ligar*, *Desligar* ou *Restart*. A página envia o comando em JSON para o servidor.
 2. O **servidor** (Node.js + Express, hospedado no Render) guarda o último comando e os dados de produção.
 3. O **script Python no Raspberry Pi** busca o comando, aciona as saídas (GPIO) ligadas ao CLP da planta e conta as peças pelo sensor (detecção de borda de descida).
