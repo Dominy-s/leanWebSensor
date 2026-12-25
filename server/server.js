@@ -12,7 +12,7 @@ chaves = {  'liga': 0,
             'desliga': 0,
             'restart': 0}
 
-producao = {sensor : 0}
+producao = {sensor : 0, msg: 'DESLIGADO'}
 
 //***********************controle das chave**********************
 // aguarda postagem da página web feita através dos botões criados em html
@@ -48,4 +48,6 @@ app.get('/producao', function (req, res){
 })
 //*************************************************************** 
 
-app.listen(3000)
+// o Render define a porta pela variável PORT; localmente usa 3000
+const PORT = process.env.PORT || 3000
+app.listen(PORT, () => console.log(`Servidor rodando na porta ${PORT}`))

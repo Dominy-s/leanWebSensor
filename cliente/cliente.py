@@ -37,8 +37,11 @@ contador = 0
 # criar a variavel chaves
 chaves = {"liga": 0, "desliga": 0, "restart": 0}
 
+# estado da máquina, mostrado na página web
+estado = 'DESLIGADO'
+
 # criar a variável a ser postada
-postagem = {'sensor': contador}
+postagem = {'sensor': contador, 'msg': estado}
 
 while True:
     # lógica de monitoramento e tratamento dos valores do sensor
@@ -47,13 +50,14 @@ while True:
     if (sensor_old == 1) and (sensor == 0):
         sensor_old = sensor
         contador = contador + 1
-        postagem = {'sensor': contador}
+        postagem = {'sensor': contador, 'msg': estado}
 
     # detector de borda de subida, apenas para atualizar as variáveis
     if(sensor_old == 0) and (sensor == 1):
         sensor_old = sensor
 
-    # post dos dados do sensor para o servidor
+    # post dos dados do sensor e do estado para o servidor
+    postagem = {'sensor': contador, 'msg': estado}
     x = requests.post(urlPost, json = postagem)
     print(f"contador: {contador}")
     print (x.status_code)
@@ -76,11 +80,13 @@ while True:
                 GPIO.output(liga, 1)
                 time.sleep(5)
                 GPIO.output(liga, 0)
+                estado = 'LIGADO'
             if(desliga_ == True):
                 GPIO.output(liga, 0)
                 GPIO.output(auto, 0)
                 time.sleep(0.5)
                 GPIO.output(man, 1)
+                estado = 'DESLIGADO'
             if(restart_  == True):
                 GPIO.output(auto, 0)
                 GPIO.output(man, 1)
@@ -88,6 +94,7 @@ while True:
                 GPIO.output(liga, 1)
                 time.sleep(10)
                 GPIO.output(liga, 0)
+                estado = 'DESLIGADO'
         else:
             continue
 
